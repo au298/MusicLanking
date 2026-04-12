@@ -12,9 +12,10 @@ enum Constants {
         static let recentTracksLimit = 20
     }
 
-    // TODO: Spotify クライアントIDは .xcconfig で管理し、ここに直書きしない
-    // enum Spotify {
-    //     static let clientID = Bundle.main.object(forInfoDictionaryKey: "SPOTIFY_CLIENT_ID") as? String ?? ""
-    //     static let redirectURI = "musiclanking://callback"
-    // }
+    enum Features {
+        /// true: BGAppRefreshTask + PlayEventRecord による期間別カウントを使用
+        /// false: lastPlayedDate フィルタによるフォールバック（BGTask 未使用）
+        /// 問題発生時はここを false に変えるだけで無効化できる
+        static let backgroundRefreshEnabled = true
+    }
 }

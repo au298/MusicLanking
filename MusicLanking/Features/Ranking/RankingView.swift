@@ -4,13 +4,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct RankingView: View {
 
     @State private var viewModel: RankingViewModel
 
-    init(musicService: any MusicServiceProtocol) {
-        _viewModel = State(initialValue: RankingViewModel(musicService: musicService))
+    init(musicService: any MusicServiceProtocol, modelContext: ModelContext) {
+        let repo = PlayHistoryRepository(context: modelContext)
+        _viewModel = State(initialValue: RankingViewModel(musicService: musicService, repository: repo))
     }
 
     var body: some View {
