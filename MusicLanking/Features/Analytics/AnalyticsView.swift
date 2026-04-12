@@ -4,13 +4,15 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct AnalyticsView: View {
 
     @State private var viewModel: AnalyticsViewModel
 
-    init(musicService: any MusicServiceProtocol) {
-        _viewModel = State(initialValue: AnalyticsViewModel(musicService: musicService))
+    init(musicService: any MusicServiceProtocol, modelContext: ModelContext) {
+        let repo = PlayHistoryRepository(context: modelContext)
+        _viewModel = State(initialValue: AnalyticsViewModel(musicService: musicService, repository: repo))
     }
 
     var body: some View {

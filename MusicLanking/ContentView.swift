@@ -6,38 +6,45 @@
 //
 
 import SwiftUI
+import SwiftData
 
 struct ContentView: View {
 
-    // TODO: DI コンテナを導入する場合はここを差し替える
     private let musicService: any MusicServiceProtocol = AppleMusicService()
     @State private var authService = AuthService()
+
+    let tracker: PlayHistoryTracker
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
 
     var body: some View {
         TabView {
             HomeView(musicService: musicService)
-                .tabItem {
-                    Label("ホーム", systemImage: "house")
-                }
+                .tabItem { Label("ホーム", systemImage: "house") }
 
-            RankingView(musicService: musicService)
-                .tabItem {
-                    Label("ランキング", systemImage: "chart.bar")
-                }
+            RankingView(musicService: musicService, modelContext: modelContext)
+                .tabItem { Label("ランキング", systemImage: "chart.bar") }
 
-            AnalyticsView(musicService: musicService)
-                .tabItem {
-                    Label("分析", systemImage: "waveform.path.ecg")
-                }
+            AnalyticsView(musicService: musicService, modelContext: modelContext)
+                .tabItem { Label("分析", systemImage: "waveform.path.ecg") }
 
             ProfileView(authService: authService)
-                .tabItem {
-                    Label("プロフィール", systemImage: "person")
-                }
+                .tabItem { Label("プロフィール", systemImage: "person") }
+        }
+        .onChange(of: scenePhase) { _, newPhase in
+            guard newPhase == .active else { return }
+            // フォアグラウンド復帰のたびに poll + 次回 BGTask をスケジュール
+            Task {
+                await tracker.poll()
+                tracker.scheduleBackgroundRefresh()
+            }
         }
     }
 }
 
 #Preview {
-    ContentView()
+    ContentView(tracker: PlayHistoryTracker(
+        repository: PlayHistoryRepository(context: AppDatabase.shared.container.mainContext)
+    ))
+    .modelContainer(AppDatabase.shared.container)
 }

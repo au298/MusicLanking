@@ -2,8 +2,6 @@
 //  AppDatabase.swift
 //  MusicLanking
 //
-//  SwiftData を使ったローカル DB の設定
-//  TODO: SwiftData の @Model マクロに移行する際に Track / PlayHistory を @Model に変換する
 
 import Foundation
 import SwiftData
@@ -17,7 +15,9 @@ final class AppDatabase {
 
     private init() {
         let schema = Schema([
-            PlayHistoryRecord.self
+            PlayHistoryRecord.self,
+            PlayCountSnapshotRecord.self,
+            PlayEventRecord.self,
         ])
         let config = ModelConfiguration(schema: schema, isStoredInMemoryOnly: false)
         do {
@@ -28,7 +28,7 @@ final class AppDatabase {
     }
 }
 
-/// SwiftData 用の永続化モデル（ネットワーク取得の Track とは分離する）
+/// SwiftData 用の再生履歴モデル（PlayHistoryRecord は既存ロジックとの互換性維持のために残す）
 @Model
 final class PlayHistoryRecord {
     var id: UUID

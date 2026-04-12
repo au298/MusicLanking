@@ -33,26 +33,34 @@ final class AppleMusicService: MusicServiceProtocol {
         }
     }
 
-    /// ライブラリ内の楽曲を全期間の再生回数降順で返す
-    /// - Note: MPMediaItem は期間別の再生回数を持たないため period は現時点では無視する
+    /// 指定期間内に再生された楽曲を再生回数（累計）の降順で返す
+    /// - Note: MPMediaItem.playCount は累計値のため、期間フィルタは lastPlayedDate で行う。
+    ///         「この期間中に1回以上再生した曲」の中から再生回数が多い順に並べる。
     func fetchTopTracks(for period: RankingPeriod, limit: Int) async throws -> [Track] {
         try await ensureAuthorized()
 
-        // TODO: period による絞り込みは不可（MPMediaItem.playCount は累計値）。
-        //       サーバー側で期間集計する仕組みができたらここを更新する。
+        let startDate = Date.startDate(for: period)
         let items = (MPMediaQuery.songs().items ?? [])
-            .filter { $0.playCount > 0 }
+            .filter {
+                guard let lastPlayed = $0.lastPlayedDate else { return false }
+                return lastPlayed >= startDate && $0.playCount > 0
+            }
             .sorted { $0.playCount > $1.playCount }
             .prefix(limit)
 
         return await enrich(mediaItems: Array(items))
     }
 
-    /// ライブラリ内の楽曲をアーティストごとに集計し、再生回数合計の降順で返す
+    /// 指定期間内に再生されたアーティストを再生回数合計の降順で返す
     func fetchTopArtists(for period: RankingPeriod, limit: Int) async throws -> [Artist] {
         try await ensureAuthorized()
 
-        let items = MPMediaQuery.songs().items ?? []
+        let startDate = Date.startDate(for: period)
+        let items = (MPMediaQuery.songs().items ?? [])
+            .filter {
+                guard let lastPlayed = $0.lastPlayedDate else { return false }
+                return lastPlayed >= startDate
+            }
 
         // アーティスト名をキーに再生回数を合計
         var playCounts: [String: Int] = [:]
