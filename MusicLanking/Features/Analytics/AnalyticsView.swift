@@ -7,10 +7,10 @@ import SwiftUI
 
 struct AnalyticsView: View {
 
-    @StateObject private var viewModel: AnalyticsViewModel
+    @State private var viewModel: AnalyticsViewModel
 
     init(musicService: any MusicServiceProtocol) {
-        _viewModel = StateObject(wrappedValue: AnalyticsViewModel(musicService: musicService))
+        _viewModel = State(initialValue: AnalyticsViewModel(musicService: musicService))
     }
 
     var body: some View {

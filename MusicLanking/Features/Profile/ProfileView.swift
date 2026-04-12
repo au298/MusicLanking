@@ -7,10 +7,10 @@ import SwiftUI
 
 struct ProfileView: View {
 
-    @StateObject private var viewModel: ProfileViewModel
+    @State private var viewModel: ProfileViewModel
 
     init(authService: AuthService) {
-        _viewModel = StateObject(wrappedValue: ProfileViewModel(authService: authService))
+        _viewModel = State(initialValue: ProfileViewModel(authService: authService))
     }
 
     var body: some View {

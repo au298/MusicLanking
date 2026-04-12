@@ -4,18 +4,20 @@
 //
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class AnalyticsViewModel: ObservableObject {
+final class AnalyticsViewModel {
 
-    @Published var selectedPeriod: RankingPeriod = .monthly
-    @Published private(set) var topTracks: [Track] = []
-    @Published private(set) var topArtists: [Artist] = []
-    @Published private(set) var isLoading: Bool = false
-    @Published private(set) var errorMessage: String? = nil
+    var selectedPeriod: RankingPeriod = .monthly
+    var topTracks: [Track] = []
+    var topArtists: [Artist] = []
+    var isLoading: Bool = false
+    var errorMessage: String? = nil
 
     // 再生回数のサマリー（曲ID → 再生回数）
-    @Published private(set) var playCounts: [String: Int] = [:]
+    var playCounts: [String: Int] = [:]
 
     private let musicService: any MusicServiceProtocol
 
