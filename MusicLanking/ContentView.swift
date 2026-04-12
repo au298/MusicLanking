@@ -10,7 +10,7 @@ import SwiftUI
 struct ContentView: View {
 
     // TODO: DI コンテナを導入する場合はここを差し替える
-    private let musicService: any MusicServiceProtocol = SpotifyService()
+    private let musicService: any MusicServiceProtocol = AppleMusicService()
     @State private var authService = AuthService()
 
     var body: some View {
