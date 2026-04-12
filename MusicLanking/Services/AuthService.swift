@@ -5,12 +5,14 @@
 //  OAuth 2.0 認証の管理（Spotify）と Sign in with Apple の窓口
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class AuthService: ObservableObject {
+final class AuthService {
 
-    @Published private(set) var isLoggedIn: Bool = false
-    @Published private(set) var currentUser: UserProfile? = nil
+    private(set) var isLoggedIn: Bool = false
+    private(set) var currentUser: UserProfile? = nil
 
     // TODO: Spotify OAuth コールバック URI を Info.plist に登録する
     // TODO: クライアントID / シークレットは .xcconfig で管理し、ここに直書きしない

@@ -4,13 +4,15 @@
 //
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class HomeViewModel: ObservableObject {
+final class HomeViewModel {
 
-    @Published private(set) var recentTracks: [PlayHistory] = []
-    @Published private(set) var isLoading: Bool = false
-    @Published private(set) var errorMessage: String? = nil
+    var recentTracks: [PlayHistory] = []
+    var isLoading: Bool = false
+    var errorMessage: String? = nil
 
     private let musicService: any MusicServiceProtocol
 

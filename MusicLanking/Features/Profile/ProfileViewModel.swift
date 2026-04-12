@@ -4,11 +4,13 @@
 //
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class ProfileViewModel: ObservableObject {
+final class ProfileViewModel {
 
-    @Published private(set) var user: UserProfile? = nil
+    var user: UserProfile? = nil
 
     private let authService: AuthService
 

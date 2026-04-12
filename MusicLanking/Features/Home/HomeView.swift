@@ -7,10 +7,10 @@ import SwiftUI
 
 struct HomeView: View {
 
-    @StateObject private var viewModel: HomeViewModel
+    @State private var viewModel: HomeViewModel
 
     init(musicService: any MusicServiceProtocol) {
-        _viewModel = StateObject(wrappedValue: HomeViewModel(musicService: musicService))
+        _viewModel = State(initialValue: HomeViewModel(musicService: musicService))
     }
 
     var body: some View {
@@ -24,7 +24,10 @@ struct HomeView: View {
                     ContentUnavailableView("再生履歴がありません", systemImage: "music.note")
                 } else {
                     List(viewModel.recentTracks) { history in
-                        TrackRowView(track: history.track, subtitle: history.playedAt.formatted(date: .abbreviated, time: .shortened))
+                        TrackRowView(
+                            track: history.track,
+                            subtitle: history.playedAt.formatted(date: .abbreviated, time: .shortened)
+                        )
                     }
                 }
             }

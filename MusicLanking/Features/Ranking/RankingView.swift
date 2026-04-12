@@ -7,10 +7,10 @@ import SwiftUI
 
 struct RankingView: View {
 
-    @StateObject private var viewModel: RankingViewModel
+    @State private var viewModel: RankingViewModel
 
     init(musicService: any MusicServiceProtocol) {
-        _viewModel = StateObject(wrappedValue: RankingViewModel(musicService: musicService))
+        _viewModel = State(initialValue: RankingViewModel(musicService: musicService))
     }
 
     var body: some View {
@@ -36,7 +36,7 @@ struct RankingView: View {
                         List {
                             Section("曲ランキング") {
                                 ForEach(Array(viewModel.topTracks.enumerated()), id: \.element.id) { index, track in
-                                    TrackRowView(track: track, subtitle: "\(index + 1)位", rank: index + 1)
+                                    TrackRowView(track: track, subtitle: track.artistName, rank: index + 1)
                                 }
                             }
                             Section("アーティストランキング") {

@@ -4,15 +4,17 @@
 //
 
 import Foundation
+import Observation
 
+@Observable
 @MainActor
-final class RankingViewModel: ObservableObject {
+final class RankingViewModel {
 
-    @Published var selectedPeriod: RankingPeriod = .monthly
-    @Published private(set) var topTracks: [Track] = []
-    @Published private(set) var topArtists: [Artist] = []
-    @Published private(set) var isLoading: Bool = false
-    @Published private(set) var errorMessage: String? = nil
+    var selectedPeriod: RankingPeriod = .monthly
+    var topTracks: [Track] = []
+    var topArtists: [Artist] = []
+    var isLoading: Bool = false
+    var errorMessage: String? = nil
 
     private let musicService: any MusicServiceProtocol
 
